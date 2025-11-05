@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Afterhours Dispatch Directory</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="brand-dot"></span>
+        </div>
+        <div class="headline">
+          <h1>Afterhours Dispatch Directory</h1>
+          <p>
+            Quick access to every dispatcher you rely on afterhours. Search, copy
+            an address, or launch an email with a single click.
+          </p>
+        </div>
+        <div class="actions">
+          <button id="mailAllBtn" class="primary">Email All Dispatchers</button>
+          <span id="dispatcherCount"></span>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="toolbar">
+          <div class="field">
+            <label for="searchInput">Search Dispatchers</label>
+            <div class="field-input">
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Search by name, region, shift, or notes..."
+                autocomplete="off"
+              />
+            </div>
+          </div>
+          <div class="field">
+            <label for="shiftFilter">Shift Coverage</label>
+            <div class="field-input">
+              <select id="shiftFilter">
+                <option value="all">All Shifts</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section id="dispatcherList" class="dispatcher-grid" aria-live="polite">
+          <!-- Cards rendered in app.js -->
+        </section>
+
+        <section class="no-results" id="noResults" hidden>
+          <h2>No dispatchers found</h2>
+          <p>Try a different search term or clear your filters.</p>
+          <button id="clearFiltersBtn" class="secondary">Clear Filters</button>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <small>
+          Tip: right-click a dispatcher's email link if you need to copy it into
+          another app.
+        </small>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
